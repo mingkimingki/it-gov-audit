@@ -7,7 +7,7 @@
 | Item | Keterangan |
 |---|---|
 | Nama | Stasiun Meteorologi Kelas II Bandara Nusantara Jaya |
-| Jenis organisasi | Instansi pemerintah, Unit Pelaksana Teknis (UPT) Badan Meteorologi, Klimatologi, dan Geofisika (BMKG) |
+| Jenis organisasi | Instansi pemerintah, Unit Pelaksana Teknis (UPT) Badan Meteorologi Nasional (BMNas) |
 | Lokasi | Bandara Nusantara Jaya (fiktif) |
 | Layanan utama | Informasi meteorologi untuk keselamatan penerbangan |
 | Sistem manajemen mutu | ISO 9001:2015 |
@@ -25,8 +25,8 @@
 |---|---|
 | AWOS (*Automated Weather Observing System*) | Pengamatan cuaca permukaan otomatis |
 | Server lokal olah data | Otomatisasi, pengolahan, dan pengiriman data pengamatan |
-| Sistem integrasi AWOS–BMKGSoft V2 | Pengiriman data AWOS secara otomatis ke BMKGSoft V2; berjalan di server lokal olah data |
-| BMKGSoft V2 | Pengiriman seluruh data pengamatan dan pemantauan pengiriman data, termasuk catatan waktu data observasi terkirim |
+| Sistem integrasi AWOS–MetSoft V2 | Pengiriman data AWOS secara otomatis ke MetSoft V2; berjalan di server lokal olah data |
+| MetSoft V2 | Pengiriman seluruh data pengamatan dan pemantauan pengiriman data, termasuk catatan waktu data observasi terkirim |
 | Peralatan pengamatan udara atas | Pengamatan kondisi atmosfer lapisan atas |
 | Radar cuaca | Pemantauan kondisi cuaca di sekitar bandara |
 | *Display* AWOS di Tower (asumsi) | Penyajian data AWOS kepada Unit ATS |
@@ -59,7 +59,7 @@
 
 | Internal | Eksternal |
 |---|---|
-| Kepala Stasiun | BMKG Pusat / Balai Besar MKG Wilayah |
+| Kepala Stasiun | BMNas Pusat / Balai Besar Meteorologi Wilayah |
 | Subbagian Tata Usaha | AirNav Indonesia – Unit ATS (Tower/APP) |
 | Manajer Mutu dan Tim Auditor Internal | Pengelola bandara |
 | Tim Observasi | Maskapai penerbangan (FOO/pilot) |
@@ -81,12 +81,12 @@
 
 | Laporan | Isi | Frekuensi | Penerima |
 |---|---|---|---|
-| Informasi ketepatan waktu dan ketersediaan data pengamatan | Persentase data pengamatan (METAR/SPECI, udara atas) terkirim tepat waktu berdasarkan catatan BMKGSoft V2 | Bulanan | BMKG Pusat dan Unit ATS |
-| Laporan Teknisi | Kondisi peralatan, ketersediaan alat (*uptime*), dan ketersediaan data (persentase data pengamatan terkirim dibanding yang seharusnya) | Bulanan | BMKG Pusat / Balai Besar MKG Wilayah (asumsi) |
+| Informasi ketepatan waktu dan ketersediaan data pengamatan | Persentase data pengamatan (METAR/SPECI, udara atas) terkirim tepat waktu berdasarkan catatan MetSoft V2 | Bulanan | BMNas Pusat dan Unit ATS |
+| Laporan Teknisi | Kondisi peralatan, ketersediaan alat (*uptime*), dan ketersediaan data (persentase data pengamatan terkirim dibanding yang seharusnya) | Bulanan | BMNas Pusat / Balai Besar Meteorologi Wilayah (asumsi) |
 | Laporan gangguan | Gangguan peralatan dan diseminasi data beserta penanganannya | Setiap kejadian | Sesuai tingkat gangguan dan LOCA |
-| Laporan kinerja instansi (LAKIP/SAKIP) | Capaian kinerja, termasuk kinerja layanan berbasis TI | Tahunan | BMKG Pusat |
+| Laporan kinerja instansi (LAKIP/SAKIP) | Capaian kinerja, termasuk kinerja layanan berbasis TI | Tahunan | BMNas Pusat |
 | Laporan audit internal dan tinjauan manajemen | Hasil penilaian sistem manajemen mutu | Sesuai program ISO 9001:2015 | Kepala Stasiun |
 
 ## Jalur Cadangan Diseminasi
 
-Jika BMKGSoft V2 tidak dapat digunakan, informasi disampaikan melalui website, media sosial resmi, dan media lain yang disepakati dalam LOCA.
+Jika MetSoft V2 tidak dapat digunakan, informasi disampaikan melalui website, media sosial resmi, dan media lain yang disepakati dalam LOCA.

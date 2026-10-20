@@ -25,7 +25,7 @@ Memastikan bahwa pengukuran dan pelaporan kinerja serta kepatuhan TI di Stasiun 
 
 ### 2. Maksud Proses
 
-Memastikan komunikasi kepada stakeholder efektif dan tepat waktu, serta tersedia dasar pelaporan yang jelas, untuk meningkatkan kinerja layanan informasi meteorologi penerbangan, mengenali bagian yang perlu diperbaiki, dan memastikan tujuan serta strategi TI stasiun sejalan dengan tugas dan fungsi stasiun, kebijakan BMKG, LOCA, dan ISO 9001:2015.
+Memastikan komunikasi kepada stakeholder efektif dan tepat waktu, serta tersedia dasar pelaporan yang jelas, untuk meningkatkan kinerja layanan informasi meteorologi penerbangan, mengenali bagian yang perlu diperbaiki, dan memastikan tujuan serta strategi TI stasiun sejalan dengan tugas dan fungsi stasiun, kebijakan BMNas, LOCA, dan ISO 9001:2015.
 
 ### 3. Tujuan dan Indikator Pencapaian
 
@@ -58,7 +58,7 @@ Pemetaan jabatan COBIT 5 ke jabatan stasiun:
 | Informed | Business Process Owners | Observer, Forecaster |
 | Informed | Head Architect, Head IT Administration | Teknisi |
 
-Kepala Stasiun memegang peran Accountable sekaligus Responsible karena stasiun tidak memiliki dewan (*board*) tersendiri. Pengawasan di atas stasiun dilakukan oleh BMKG Pusat.
+Kepala Stasiun memegang peran Accountable sekaligus Responsible karena stasiun tidak memiliki dewan (*board*) tersendiri. Pengawasan di atas stasiun dilakukan oleh BMNas Pusat.
 
 ### 5. Cara Menggunakan Dokumen
 

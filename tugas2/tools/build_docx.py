@@ -9,7 +9,7 @@ from pathlib import Path
 
 from docx import Document
 from docx.enum.section import WD_ORIENT, WD_SECTION
-from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
@@ -21,7 +21,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DRAF = ROOT / "draf"
 OUTPUT = ROOT / "EDM05 - Stasiun Meteorologi Nusantara Jaya.docx"
 
+NAMA_INSTANSI = "BADAN METEOROLOGI NASIONAL"
 NAMA_STASIUN = "STASIUN METEOROLOGI KELAS II BANDARA NUSANTARA JAYA"
+LOGO = DRAF / "gambar" / "logo-bmnas.png"
 JUDUL_HEADER = "Dokumen Tata Kelola EDM05 – Stasiun Meteorologi Kelas II Bandara Nusantara Jaya"
 FONT = "Times New Roman"
 FONT_MONO = "Courier New"
@@ -257,11 +259,21 @@ class Builder:
         logo, tengah, kanan = table.rows[0].cells
         p = logo.paragraphs[0]
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        r = p.add_run("LOGO")
-        r.bold = True
-        r.font.size = Pt(10)
+        if LOGO.exists():
+            p.add_run().add_picture(str(LOGO), height=Cm(1.7))
+        else:
+            r = p.add_run("LOGO")
+            r.bold = True
+            r.font.size = Pt(10)
+        for cell in (logo, tengah):
+            cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
 
         p = tengah.paragraphs[0]
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        r = p.add_run(NAMA_INSTANSI)
+        r.bold = True
+        r.font.size = Pt(9)
+        p = tengah.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         r = p.add_run(NAMA_STASIUN)
         r.bold = True
@@ -295,7 +307,12 @@ class Builder:
 
     def cover(self):
         doc = self.doc
-        for _ in range(6):
+        for _ in range(2):
+            doc.add_paragraph()
+        if LOGO.exists():
+            p = doc.add_paragraph()
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p.add_run().add_picture(str(LOGO), height=Cm(3.5))
             doc.add_paragraph()
         for text, size, bold in [
             ("DOKUMEN TATA KELOLA PROSES TI", 20, True),
@@ -305,6 +322,7 @@ class Builder:
             ("EDM05 – Ensure Stakeholder Transparency", 14, False),
             ("", 12, False),
             ("Studi Kasus:", 14, False),
+            ("Badan Meteorologi Nasional", 14, True),
             ("Stasiun Meteorologi Kelas II Bandara Nusantara Jaya", 16, True),
         ]:
             p = doc.add_paragraph()
@@ -312,7 +330,7 @@ class Builder:
             r = p.add_run(text)
             r.font.size = Pt(size)
             r.bold = bold
-        for _ in range(8):
+        for _ in range(5):
             doc.add_paragraph()
         for text in ["Disusun untuk memenuhi Tugas 2", "Mata Kuliah: ……………………", "", "Disusun oleh:", "…………………… (NIM ……………)", "", "2026"]:
             p = doc.add_paragraph()

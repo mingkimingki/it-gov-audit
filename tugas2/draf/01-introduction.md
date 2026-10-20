@@ -12,7 +12,7 @@ Memastikan bahwa pengukuran dan pelaporan kinerja serta kepatuhan Teknologi Info
 
 ### Purpose
 
-Memastikan komunikasi kepada stakeholder efektif dan tepat waktu, serta tersedia dasar pelaporan yang jelas. Tujuannya meningkatkan kinerja layanan informasi meteorologi penerbangan, mengenali bagian yang perlu diperbaiki, dan memastikan tujuan serta strategi TI stasiun sejalan dengan tugas dan fungsi stasiun, kebijakan BMKG, kesepakatan dalam LOCA, dan sistem manajemen mutu ISO 9001:2015.
+Memastikan komunikasi kepada stakeholder efektif dan tepat waktu, serta tersedia dasar pelaporan yang jelas. Tujuannya meningkatkan kinerja layanan informasi meteorologi penerbangan, mengenali bagian yang perlu diperbaiki, dan memastikan tujuan serta strategi TI stasiun sejalan dengan tugas dan fungsi stasiun, kebijakan BMNas, kesepakatan dalam LOCA, dan sistem manajemen mutu ISO 9001:2015.
 
 ### IT-Related Goal
 
@@ -20,7 +20,7 @@ Memastikan komunikasi kepada stakeholder efektif dan tepat waktu, serta tersedia
 |---|---|---|
 | 03 | Komitmen pimpinan (Kepala Stasiun) dalam membuat keputusan terkait TI | Frekuensi kondisi peralatan dan sistem TI dibahas dalam rapat pimpinan dan tinjauan manajemen; persentase keputusan terkait TI yang dilaksanakan |
 | 06 | Transparansi biaya, manfaat, dan risiko TI | Persentase pengadaan dan pemeliharaan peralatan (AWOS, peralatan udara atas, radar cuaca, server lokal olah data, webserver, jaringan) yang biaya dan manfaatnya jelas dan disetujui; tingkat kepuasan stakeholder terhadap kejelasan informasi kondisi peralatan dan anggaran TI |
-| 07 | Layanan TI sesuai kebutuhan layanan meteorologi penerbangan | Jumlah gangguan diseminasi data pengamatan akibat insiden TI; persentase data pengamatan terkirim tepat waktu berdasarkan catatan BMKGSoft V2; persentase pengguna (Unit ATS, maskapai) yang puas terhadap layanan |
+| 07 | Layanan TI sesuai kebutuhan layanan meteorologi penerbangan | Jumlah gangguan diseminasi data pengamatan akibat insiden TI; persentase data pengamatan terkirim tepat waktu berdasarkan catatan MetSoft V2; persentase pengguna (Unit ATS, maskapai) yang puas terhadap layanan |
 
 ### Process Goal
 

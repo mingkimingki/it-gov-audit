@@ -25,20 +25,20 @@ Menetapkan aturan pelaporan terkait TI agar laporan yang disampaikan kepada stak
 
 ### 2. Ruang Lingkup
 
-Berlaku untuk seluruh laporan terkait TI yang disusun Stasiun Meteorologi Kelas II Bandara Nusantara Jaya, meliputi informasi ketepatan waktu dan ketersediaan data pengamatan berdasarkan catatan BMKGSoft V2, Laporan Teknisi bulanan, laporan gangguan, serta laporan lain kepada BMKG Pusat, regulator, dan pihak dalam LOCA.
+Berlaku untuk seluruh laporan terkait TI yang disusun Stasiun Meteorologi Kelas II Bandara Nusantara Jaya, meliputi informasi ketepatan waktu dan ketersediaan data pengamatan berdasarkan catatan MetSoft V2, Laporan Teknisi bulanan, laporan gangguan, serta laporan lain kepada BMNas Pusat, regulator, dan pihak dalam LOCA.
 
 ### 3. Isi Kebijakan
 
 #### A. Kebutuhan Pelaporan
 
-1. Stasiun wajib mengidentifikasi dan mendokumentasikan seluruh kebutuhan pelaporan wajib terkait TI yang bersumber dari peraturan perundang-undangan, instruksi BMKG Pusat, LOCA, dan persyaratan ISO 9001:2015, termasuk cakupan dan frekuensinya. [EDM05.01.1]
+1. Stasiun wajib mengidentifikasi dan mendokumentasikan seluruh kebutuhan pelaporan wajib terkait TI yang bersumber dari peraturan perundang-undangan, instruksi BMNas Pusat, LOCA, dan persyaratan ISO 9001:2015, termasuk cakupan dan frekuensinya. [EDM05.01.1]
 2. Stasiun wajib mengidentifikasi kebutuhan pelaporan Unit ATS AirNav Indonesia, pengelola bandara, maskapai, dan masyarakat, termasuk cakupan dan kondisinya. [EDM05.01.2]
-3. Daftar kebutuhan pelaporan wajib ditinjau paling sedikit 1 (satu) kali setahun atau saat terjadi perubahan peraturan, instruksi BMKG Pusat, atau LOCA.
+3. Daftar kebutuhan pelaporan wajib ditinjau paling sedikit 1 (satu) kali setahun atau saat terjadi perubahan peraturan, instruksi BMNas Pusat, atau LOCA.
 
 #### B. Kualitas Laporan
 
 4. Setiap laporan wajib harus memenuhi kriteria lengkap, akurat, dan tepat waktu sesuai daftar kebutuhan pelaporan. [EDM05.02.2]
-5. Data dalam laporan harus bersumber dari catatan resmi stasiun, yaitu catatan waktu data observasi terkirim di BMKGSoft V2, log AWOS, catatan pemeliharaan peralatan, dan *logbook* dinas jaga.
+5. Data dalam laporan harus bersumber dari catatan resmi stasiun, yaitu catatan waktu data observasi terkirim di MetSoft V2, log AWOS, catatan pemeliharaan peralatan, dan *logbook* dinas jaga.
 
 #### C. Validasi dan Persetujuan
 
@@ -51,9 +51,9 @@ Berlaku untuk seluruh laporan terkait TI yang disusun Stasiun Meteorologi Kelas 
 
 | Tingkat Gangguan | Contoh | Dilaporkan kepada | Batas Waktu |
 |---|---|---|---|
-| Ringan | Satu sensor AWOS error sementara data lain normal; *display* AWOS di Tower bermasalah tetapi data tetap terkirim; webserver tidak dapat diakses publik sementara pengiriman melalui BMKGSoft V2 normal; gangguan VPN internal kantor yang tidak memengaruhi pengiriman data | Ketua Tim Teknisi dan Ketua Tim Observasi | 1 jam |
-| Sedang | Data pengamatan terlambat atau gagal terkirim di BMKGSoft V2, misalnya karena sistem integrasi AWOS–BMKGSoft V2 atau server lokal olah data terganggu; jaringan radar terputus sehingga data radar tidak tersedia; pengamatan udara atas tidak dapat dilaksanakan karena gangguan peralatan | Kepala Stasiun, Ketua Tim terkait, Ketua Tim Teknisi, dan Unit ATS sesuai LOCA | 15 menit |
-| Berat | AWOS mati total, atau server lokal olah data mati dan BMKGSoft V2 tidak dapat digunakan, sehingga seluruh pengiriman data pengamatan terhenti | Kepala Stasiun, Unit ATS sesuai LOCA, dan BMKG Pusat | Segera, paling lambat 5 menit |
+| Ringan | Satu sensor AWOS error sementara data lain normal; *display* AWOS di Tower bermasalah tetapi data tetap terkirim; webserver tidak dapat diakses publik sementara pengiriman melalui MetSoft V2 normal; gangguan VPN internal kantor yang tidak memengaruhi pengiriman data | Ketua Tim Teknisi dan Ketua Tim Observasi | 1 jam |
+| Sedang | Data pengamatan terlambat atau gagal terkirim di MetSoft V2, misalnya karena sistem integrasi AWOS–MetSoft V2 atau server lokal olah data terganggu; jaringan radar terputus sehingga data radar tidak tersedia; pengamatan udara atas tidak dapat dilaksanakan karena gangguan peralatan | Kepala Stasiun, Ketua Tim terkait, Ketua Tim Teknisi, dan Unit ATS sesuai LOCA | 15 menit |
+| Berat | AWOS mati total, atau server lokal olah data mati dan MetSoft V2 tidak dapat digunakan, sehingga seluruh pengiriman data pengamatan terhenti | Kepala Stasiun, Unit ATS sesuai LOCA, dan BMNas Pusat | Segera, paling lambat 5 menit |
 
 9. Selama gangguan tingkat sedang dan berat, diseminasi informasi wajib dilakukan melalui jalur cadangan, yaitu website, media sosial resmi, dan media lain yang disepakati dalam LOCA.
 10. Setiap eskalasi wajib dicatat dalam Formulir Laporan Eskalasi Gangguan (FM-EDM05-04) dan ditindaklanjuti sebagai tindakan korektif sesuai ISO 9001:2015 klausul 10.2.
@@ -89,7 +89,7 @@ Menetapkan prinsip dan strategi komunikasi agar penyampaian informasi kepada sta
 
 Berlaku untuk seluruh komunikasi stakeholder Stasiun Meteorologi Kelas II Bandara Nusantara Jaya, yaitu penyampaian informasi, laporan, dan koordinasi mengenai kinerja, kondisi, dan gangguan layanan TI kepada stakeholder internal dan eksternal.
 
-Pengiriman data pengamatan operasional melalui BMKGSoft V2 dan penyajian data AWOS di Tower merupakan layanan operasional dan tidak termasuk dalam ruang lingkup kebijakan ini. Catatan BMKGSoft V2 digunakan sebagai sumber data dan bukti dalam pelaporan.
+Pengiriman data pengamatan operasional melalui MetSoft V2 dan penyajian data AWOS di Tower merupakan layanan operasional dan tidak termasuk dalam ruang lingkup kebijakan ini. Catatan MetSoft V2 digunakan sebagai sumber data dan bukti dalam pelaporan.
 
 ### 3. Isi Kebijakan
 
@@ -99,7 +99,7 @@ Pengiriman data pengamatan operasional melalui BMKGSoft V2 dan penyajian data AW
 
 | Jenis Komunikasi | Saluran Resmi |
 |---|---|
-| Laporan resmi kepada BMKG Pusat / Balai Besar MKG Wilayah (misalnya Laporan Teknisi bulanan yang memuat ketersediaan data berdasarkan catatan BMKGSoft V2) | Surat dinas atau aplikasi pelaporan resmi BMKG |
+| Laporan resmi kepada BMNas Pusat / Balai Besar Meteorologi Wilayah (misalnya Laporan Teknisi bulanan yang memuat ketersediaan data berdasarkan catatan MetSoft V2) | Surat dinas atau aplikasi pelaporan resmi BMNas |
 | Koordinasi operasional dengan Unit ATS dan pengelola bandara, meliputi informasi gangguan, pemulihan, dan rencana pemeliharaan peralatan | Sesuai ketentuan LOCA |
 | Informasi status layanan kepada pengguna dan masyarakat, termasuk saat jalur cadangan diseminasi digunakan | Website, media sosial resmi, dan media yang disepakati dalam LOCA |
 | Komunikasi internal | Rapat, tinjauan manajemen, dan email dinas |
@@ -150,7 +150,7 @@ Berlaku untuk penilaian seluruh mekanisme pelaporan dan komunikasi yang diatur d
 
 1. Efektivitas mekanisme yang menjamin akurasi dan keandalan laporan wajib harus dinilai paling sedikit 1 (satu) kali per semester melalui audit internal ISO 9001:2015.
 2. Penilaian dilakukan oleh Tim Auditor Internal yang tidak terlibat dalam penyusunan laporan yang dinilai.
-3. Penilaian mencakup paling sedikit persentase data pengamatan terkirim tepat waktu berdasarkan catatan BMKGSoft V2, persentase laporan wajib tepat waktu, persentase laporan yang mengandung kesalahan, dan jumlah teguran dari stakeholder.
+3. Penilaian mencakup paling sedikit persentase data pengamatan terkirim tepat waktu berdasarkan catatan MetSoft V2, persentase laporan wajib tepat waktu, persentase laporan yang mengandung kesalahan, dan jumlah teguran dari stakeholder.
 
 #### B. Penilaian Komunikasi [EDM05.03.2]
 

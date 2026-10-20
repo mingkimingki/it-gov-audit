@@ -136,10 +136,10 @@ def struktur_organisasi():
 def alur_data():
     fig, ax = kanvas(12, 4, (0, 12), (0.2, 3.6))
     kotak(ax, 1.1, 2.8, 1.8, 0.8, "AWOS", warna="evaluasi", ukuran=10, tebal=True)
-    kotak(ax, 4.5, 2.8, 2.9, 1.15, "Server Lokal Olah Data\n(sistem integrasi\nAWOS–BMKGSoft V2)",
+    kotak(ax, 4.5, 2.8, 2.9, 1.15, "Server Lokal Olah Data\n(sistem integrasi\nAWOS–MetSoft V2)",
           warna="arahkan", ukuran=9)
-    kotak(ax, 8.0, 2.8, 2.0, 0.8, "BMKGSoft V2", warna="arahkan", ukuran=10, tebal=True)
-    kotak(ax, 10.9, 2.8, 1.9, 0.9, "BMKG Pusat /\nPengguna", warna="netral", ukuran=9)
+    kotak(ax, 8.0, 2.8, 2.0, 0.8, "MetSoft V2", warna="arahkan", ukuran=10, tebal=True)
+    kotak(ax, 10.9, 2.8, 1.9, 0.9, "BMNas Pusat /\nPengguna", warna="netral", ukuran=9)
     kotak(ax, 8.0, 0.95, 2.0, 0.8, "Webserver", warna="pantau", ukuran=10, tebal=True)
     kotak(ax, 10.9, 0.95, 1.9, 0.9, "Publik\n(METAR/TAF/SPECI)", warna="netral", ukuran=9)
     panah(ax, [(2.0, 2.8), (3.05, 2.8)])
@@ -224,16 +224,19 @@ def flowchart(nama, lajur, simpul, sambungan, kembali, lebar_cm=24.0):
     def tulis_label(x, y, teks, ha="left", va="top"):
         ax.text(x, y, teks, fontsize=6.5, fontstyle="italic", ha=ha, va=va)
 
+    # Sisi simpul yang sudah dipakai alur balik (kiri bila tujuan di kiri, selain itu kanan)
+    sisi_terpakai = {(a, -1 if posisi[b][0] < posisi[a][0] - 1e-6 else 1) for a, b, *_ in kembali}
+
     for a, b, label in sambungan:
         xa, ya, wa, ha, jenis_a = posisi[a]
         xb, yb, wb, hb, _ = posisi[b]
+        arah = 1 if xb > xa else -1
         if abs(xa - xb) < 1e-6:
             garis_panah([(xa, ya - ha / 2), (xb, yb + hb / 2)])
             if label:
                 tulis_label(xa + 0.12, ya - ha / 2 - 0.03, label)
-        elif jenis_a == "keputusan":
+        elif jenis_a == "keputusan" and (a, arah) not in sisi_terpakai:
             # Dari sudut samping belah ketupat, mendatar ke lajur tujuan, lalu turun
-            arah = 1 if xb > xa else -1
             x0 = xa + arah * wa / 2
             garis_panah([(x0, ya), (xb, ya), (xb, yb + hb / 2)])
             if label:
@@ -279,7 +282,7 @@ def flowchart_ps03():
     lajur = ["Teknisi", "Ketua Tim Teknisi\n(bersama KTO/KTUA)", "Kepala Subbagian\nTata Usaha", "Kepala Stasiun"]
     simpul = {
         "mulai": (0, 0, "Mulai", "mulai"),
-        1: (0, 1, "1. Ambil data dari catatan resmi\n(BMKGSoft V2, log AWOS, logbook)", "proses"),
+        1: (0, 1, "1. Ambil data dari catatan resmi\n(MetSoft V2, log AWOS, logbook)", "proses"),
         2: (0, 2, "2. Susun draf laporan", "proses"),
         3: (0, 3, "3. Periksa sendiri\n(FM-03 bagian A)", "proses"),
         4: (1, 4, "4. Validasi isi:\nsesuai?", "keputusan"),
@@ -306,7 +309,7 @@ def flowchart_ps01():
     simpul = {
         "mulai": (0, 0, "Mulai", "mulai"),
         1: (0, 1, "1. Perintahkan peninjauan\nkebutuhan pelaporan", "proses"),
-        2: (1, 2, "2. Kumpulkan peraturan,\ninstruksi BMKG Pusat, LOCA", "proses"),
+        2: (1, 2, "2. Kumpulkan peraturan,\ninstruksi BMNas Pusat, LOCA", "proses"),
         3: (4, 3, "3. Identifikasi laporan\nwajib terkait TI", "proses"),
         4: (3, 4, "4. Identifikasi kebutuhan\ninformasi pengguna", "proses"),
         5: (4, 5, "5. Susun draf FM-EDM05-01", "proses"),
@@ -371,7 +374,7 @@ def flowchart_ps05():
         "mulai": (1, 0, "Mulai", "mulai"),
         1: (1, 1, "1. Susun program audit,\ntunjuk auditor independen", "proses"),
         2: (0, 2, "2. Setujui program,\nterbitkan surat tugas", "proses"),
-        3: (4, 3, "3. Siapkan data audit\n(BMKGSoft V2, FM-03, FM-04)", "proses"),
+        3: (4, 3, "3. Siapkan data audit\n(MetSoft V2, FM-03, FM-04)", "proses"),
         45: (2, 4, "4–5. Nilai pelaporan dan\nkomunikasi (FM-05 bag. A, B)", "proses"),
         6: (2, 5, "6. Tetapkan temuan dan\nketidaksesuaian", "proses"),
         7: (2, 6, "7. Rapat penutupan audit\n(bersama Ketua Tim terkait)", "proses"),
@@ -410,7 +413,50 @@ def flowchart_ps06():
     flowchart("flowchart-ps-edm05-06.png", lajur, simpul, sambungan, kembali)
 
 
+# ---------------------------------------------------------------- logo
+
+def logo_bmnas():
+    """Logo fiktif Badan Meteorologi Nasional: awan di atas garis angin dalam lingkaran."""
+    import numpy as np
+    from matplotlib.patches import Circle
+
+    biru = "#1F4E79"
+    fig = plt.figure(figsize=(3, 3.6))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(-1.25, 1.25)
+    ax.set_ylim(-1.6, 1.4)
+    ax.set_aspect("equal")
+    ax.axis("off")
+
+    lingkaran = Circle((0, 0.2), 1.0, fc=biru, ec=biru, lw=3)
+    ax.add_patch(lingkaran)
+    ax.add_patch(Circle((0, 0.2), 0.9, fc="none", ec="white", lw=2.5))
+
+    # Awan: gabungan lingkaran dan persegi berwarna putih
+    for x, y, r in [(-0.34, 0.52, 0.22), (-0.04, 0.66, 0.31), (0.3, 0.53, 0.23)]:
+        ax.add_patch(Circle((x, y), r, fc="white", ec="none"))
+    ax.add_patch(FancyBboxPatch((-0.62, 0.3), 1.2, 0.24, boxstyle="round,pad=0,rounding_size=0.12",
+                                fc="white", ec="none"))
+
+    # Garis angin bergelombang, dipotong mengikuti cincin dalam
+    batas = Circle((0, 0.2), 0.9, transform=ax.transData)
+    x = np.linspace(-0.9, 0.9, 200)
+    for y0, fase in [(0.02, 0.0), (-0.22, 0.8), (-0.46, 1.6)]:
+        (garis_angin,) = ax.plot(x, y0 + 0.06 * np.sin(5 * x + fase), color="white", lw=4,
+                                 solid_capstyle="round")
+        garis_angin.set_clip_path(batas)
+
+    ax.text(0, -1.22, "BMNas", ha="center", va="center", fontsize=30, fontweight="bold", color=biru)
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    path = OUT / "logo-bmnas.png"
+    fig.savefig(path, dpi=300, transparent=True)
+    plt.close(fig)
+    print(f"Tersimpan: {path.relative_to(ROOT)}")
+
+
 if __name__ == "__main__":
+    logo_bmnas()
     alur_proses_bisnis()
     struktur_organisasi()
     alur_data()

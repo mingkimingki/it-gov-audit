@@ -21,9 +21,9 @@
 
 ### 1. Latar Belakang
 
-Stasiun Meteorologi Kelas II Bandara Nusantara Jaya menyediakan informasi meteorologi untuk keselamatan penerbangan. Layanan ini sangat bergantung pada Teknologi Informasi (TI), yaitu AWOS untuk pengamatan cuaca permukaan, peralatan pengamatan udara atas, radar cuaca, server lokal olah data dengan sistem integrasi AWOS–BMKGSoft V2 untuk otomatisasi, pengolahan, dan pengiriman data, BMKGSoft V2 untuk pengiriman dan pemantauan pengiriman data pengamatan, webserver untuk diseminasi informasi kepada publik, serta jaringan lokal dan VPN yang menghubungkan seluruh perangkat.
+Stasiun Meteorologi Kelas II Bandara Nusantara Jaya menyediakan informasi meteorologi untuk keselamatan penerbangan. Layanan ini sangat bergantung pada Teknologi Informasi (TI), yaitu AWOS untuk pengamatan cuaca permukaan, peralatan pengamatan udara atas, radar cuaca, server lokal olah data dengan sistem integrasi AWOS–MetSoft V2 untuk otomatisasi, pengolahan, dan pengiriman data, MetSoft V2 untuk pengiriman dan pemantauan pengiriman data pengamatan, webserver untuk diseminasi informasi kepada publik, serta jaringan lokal dan VPN yang menghubungkan seluruh perangkat.
 
-Unit ATS AirNav Indonesia, pengelola bandara, maskapai, dan BMKG Pusat membutuhkan informasi yang tepat waktu dan akurat, serta perlu segera mengetahui apabila terjadi gangguan peralatan atau diseminasi data. Stasiun telah menerapkan sistem manajemen mutu ISO 9001:2015 dan memiliki LOCA dengan AirNav Indonesia dan pengelola bandara. Namun, pelaporan dan komunikasi terkait kinerja TI kepada stakeholder belum diatur dalam satu kerangka tata kelola yang utuh.
+Unit ATS AirNav Indonesia, pengelola bandara, maskapai, dan BMNas Pusat membutuhkan informasi yang tepat waktu dan akurat, serta perlu segera mengetahui apabila terjadi gangguan peralatan atau diseminasi data. Stasiun telah menerapkan sistem manajemen mutu ISO 9001:2015 dan memiliki LOCA dengan AirNav Indonesia dan pengelola bandara. Namun, pelaporan dan komunikasi terkait kinerja TI kepada stakeholder belum diatur dalam satu kerangka tata kelola yang utuh.
 
 Oleh karena itu disusun dokumen tata kelola ini berdasarkan COBIT 5 proses EDM05 *Ensure Stakeholder Transparency* untuk memastikan pelaporan dan komunikasi kepada stakeholder berlangsung transparan, tepat waktu, akurat, dan dapat dipertanggungjawabkan.
 
@@ -103,7 +103,7 @@ Tujuan tata kelola ini diturunkan dari IT-Related Goal COBIT 5 yang didukung pro
 |---|---|---|
 | 1 | Komitmen pimpinan (Kepala Stasiun) dalam membuat keputusan terkait TI | Frekuensi kondisi peralatan dan sistem TI dibahas dalam rapat pimpinan dan tinjauan manajemen; persentase keputusan terkait TI yang dilaksanakan |
 | 2 | Transparansi biaya, manfaat, dan risiko TI | Persentase pengadaan dan pemeliharaan peralatan (AWOS, peralatan udara atas, radar cuaca, server lokal olah data, webserver, jaringan) yang biaya dan manfaatnya jelas dan disetujui; tingkat kepuasan stakeholder terhadap kejelasan informasi kondisi peralatan dan anggaran TI |
-| 3 | Layanan TI sesuai kebutuhan layanan meteorologi penerbangan | Jumlah gangguan diseminasi data pengamatan akibat insiden TI; persentase data pengamatan terkirim tepat waktu berdasarkan catatan BMKGSoft V2; persentase pengguna (Unit ATS, maskapai) yang puas terhadap layanan |
+| 3 | Layanan TI sesuai kebutuhan layanan meteorologi penerbangan | Jumlah gangguan diseminasi data pengamatan akibat insiden TI; persentase data pengamatan terkirim tepat waktu berdasarkan catatan MetSoft V2; persentase pengguna (Unit ATS, maskapai) yang puas terhadap layanan |
 
 ---
 
@@ -129,15 +129,15 @@ Tujuan tata kelola ini diturunkan dari IT-Related Goal COBIT 5 yang didukung pro
 | Aspek | Cakupan |
 |---|---|
 | Organisasi | Seluruh tim di Stasiun Meteorologi Kelas II Bandara Nusantara Jaya |
-| Sistem TI | AWOS, server lokal olah data, sistem integrasi AWOS–BMKGSoft V2, BMKGSoft V2, peralatan pengamatan udara atas, radar cuaca, *display* AWOS di Tower, webserver, media sosial resmi, jaringan lokal (LAN), jaringan VPN, dan komputer kerja |
-| Stakeholder | BMKG Pusat / Balai Besar MKG Wilayah, Unit ATS AirNav Indonesia, pengelola bandara, maskapai, Direktorat Jenderal Perhubungan Udara, masyarakat |
+| Sistem TI | AWOS, server lokal olah data, sistem integrasi AWOS–MetSoft V2, MetSoft V2, peralatan pengamatan udara atas, radar cuaca, *display* AWOS di Tower, webserver, media sosial resmi, jaringan lokal (LAN), jaringan VPN, dan komputer kerja |
+| Stakeholder | BMNas Pusat / Balai Besar Meteorologi Wilayah, Unit ATS AirNav Indonesia, pengelola bandara, maskapai, Direktorat Jenderal Perhubungan Udara, masyarakat |
 | Laporan | Informasi ketepatan waktu dan ketersediaan data pengamatan, Laporan Teknisi, laporan gangguan, LAKIP/SAKIP, laporan audit internal dan tinjauan manajemen |
 
 ### 2. Sub-Proses dan Aktivitas
 
 **EDM05.01 Evaluasi kebutuhan pelaporan stakeholder**
 
-- EDM05.01.1 Memeriksa dan menetapkan kebutuhan pelaporan wajib terkait TI, saat ini dan ke depan, yang bersumber dari peraturan, instruksi BMKG Pusat, LOCA, dan persyaratan ISO 9001:2015, termasuk cakupan dan frekuensinya.
+- EDM05.01.1 Memeriksa dan menetapkan kebutuhan pelaporan wajib terkait TI, saat ini dan ke depan, yang bersumber dari peraturan, instruksi BMNas Pusat, LOCA, dan persyaratan ISO 9001:2015, termasuk cakupan dan frekuensinya.
 - EDM05.01.2 Memeriksa dan menetapkan kebutuhan pelaporan Unit ATS, pengelola bandara, maskapai, dan masyarakat, termasuk cakupan dan kondisinya.
 - EDM05.01.3 Menetapkan dan memelihara prinsip komunikasi dengan stakeholder internal dan eksternal, meliputi format, saluran, serta bukti penerimaan dan pengesahan (*sign-off*) laporan.
 
@@ -224,9 +224,10 @@ Tujuan tata kelola ini diturunkan dari IT-Related Goal COBIT 5 yang didukung pro
 | Istilah | Definisi |
 |---|---|
 | AWOS | *Automated Weather Observing System*, peralatan pengamatan cuaca permukaan otomatis |
-| BMKGSoft V2 | Sistem pengiriman seluruh data pengamatan dan pemantauan pengiriman data |
+| BMNas | Badan Meteorologi Nasional, instansi induk stasiun (fiktif) |
+| MetSoft V2 | Sistem pengiriman seluruh data pengamatan dan pemantauan pengiriman data |
 | Server lokal olah data | Server di stasiun untuk otomatisasi, pengolahan, dan pengiriman data pengamatan |
-| Sistem integrasi AWOS–BMKGSoft V2 | Sistem yang mengirim data AWOS secara otomatis ke BMKGSoft V2, berjalan di server lokal olah data |
+| Sistem integrasi AWOS–MetSoft V2 | Sistem yang mengirim data AWOS secara otomatis ke MetSoft V2, berjalan di server lokal olah data |
 | Webserver | Server yang menjalankan website stasiun untuk diseminasi METAR, TAF, SPECI, dan informasi publik |
 | Radar cuaca | Peralatan pemantauan kondisi cuaca di sekitar bandara |
 | LAN | *Local Area Network*, jaringan lokal internal kantor |
@@ -241,7 +242,7 @@ Tujuan tata kelola ini diturunkan dari IT-Related Goal COBIT 5 yang didukung pro
 | LOCA | *Letter of Operational Coordination Agreement*, kesepakatan koordinasi operasional dengan AirNav Indonesia dan pengelola bandara |
 | UTC | *Coordinated Universal Time*, acuan waktu dalam penerbangan |
 | Diseminasi | Penyebarluasan informasi meteorologi kepada pengguna |
-| Jalur cadangan | Saluran pengganti saat BMKGSoft V2 tidak dapat digunakan, yaitu website, media sosial resmi, dan media yang disepakati dalam LOCA |
+| Jalur cadangan | Saluran pengganti saat MetSoft V2 tidak dapat digunakan, yaitu website, media sosial resmi, dan media yang disepakati dalam LOCA |
 | Ketersediaan alat (*uptime*) | Persentase waktu peralatan berfungsi normal |
 | Ketersediaan data | Persentase data pengamatan yang berhasil terkirim dibanding yang seharusnya |
 | Eskalasi | Pelaporan berjenjang kepada pihak yang lebih berwenang sesuai tingkat gangguan |

@@ -38,7 +38,7 @@ Tanda ● pada kolom pelaksana menunjukkan jabatan yang melaksanakan aktivitas.
 
 ### 1. Deskripsi
 
-Prosedur untuk mengidentifikasi dan menetapkan seluruh kebutuhan pelaporan terkait TI, baik laporan wajib kepada BMKG Pusat dan regulator maupun kebutuhan Unit ATS, pengelola bandara, maskapai, dan masyarakat.
+Prosedur untuk mengidentifikasi dan menetapkan seluruh kebutuhan pelaporan terkait TI, baik laporan wajib kepada BMNas Pusat dan regulator maupun kebutuhan Unit ATS, pengelola bandara, maskapai, dan masyarakat.
 
 ### 2. Standar Acuan
 
@@ -59,7 +59,7 @@ Prosedur untuk mengidentifikasi dan menetapkan seluruh kebutuhan pelaporan terka
 
 | No | Sumber | Jenis Masukan |
 |---|---|---|
-| 1 | BMKG Pusat / regulator | Peraturan dan instruksi pelaporan terbaru |
+| 1 | BMNas Pusat / regulator | Peraturan dan instruksi pelaporan terbaru |
 | 2 | Subbagian Tata Usaha | LOCA yang berlaku dengan AirNav Indonesia dan pengelola bandara |
 | 3 | Unit ATS, pengelola bandara, maskapai | Permintaan informasi atau laporan |
 | 4 | PS-EDM05-05 / PS-EDM05-06 | Hasil audit internal dan survei kepuasan periode sebelumnya |
@@ -75,7 +75,7 @@ Prosedur untuk mengidentifikasi dan menetapkan seluruh kebutuhan pelaporan terka
 | No | Aktivitas | KS | KSTU | MM | KTO | KTUA | KTF | KTT | Kelengkapan | Waktu | Output |
 |---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|---|---|---|
 | 1 | Memerintahkan peninjauan kebutuhan pelaporan (awal tahun atau saat ada perubahan aturan dan LOCA) | ● | | | | | | | – | 1 hari | Disposisi |
-| 2 | Mengumpulkan peraturan, instruksi BMKG Pusat, dan LOCA yang berlaku | | ● | | | | | | Disposisi | 3 hari | Kumpulan dokumen acuan |
+| 2 | Mengumpulkan peraturan, instruksi BMNas Pusat, dan LOCA yang berlaku | | ● | | | | | | Disposisi | 3 hari | Kumpulan dokumen acuan |
 | 3 | Mengidentifikasi laporan wajib terkait TI, seperti Laporan Teknisi bulanan, laporan gangguan, dan ketersediaan data pengamatan, meliputi penerima, frekuensi, dan dasar aturannya | | | | | | | ● | Dokumen acuan | 3 hari | Daftar laporan wajib |
 | 4 | Mengidentifikasi kebutuhan informasi pengguna terkait data pengamatan permukaan, udara atas, dan prakiraan, termasuk informasi gangguan yang dibutuhkan Unit ATS dan maskapai | | | | ● | ● | ● | | Permintaan pengguna, LOCA, hasil survei | 3 hari | Daftar kebutuhan pengguna |
 | 5 | Menyusun draf Daftar Kebutuhan Pelaporan Stakeholder | | | | | | | ● | Hasil aktivitas 3 dan 4 | 2 hari | Draf FM-EDM05-01 |
@@ -151,7 +151,7 @@ Prosedur untuk menetapkan prinsip dan strategi komunikasi kepada stakeholder int
 |---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|---|---|---|
 | 1 | Memberikan arahan penyusunan strategi komunikasi (tujuan dan prioritas stakeholder) dalam rapat | ● | | | | | | | FM-EDM05-01 | 1 hari | Notulen arahan |
 | 2 | Memetakan stakeholder dan kebutuhan informasinya berdasarkan FM-EDM05-01 dan LOCA | | | | | | | ● | FM-EDM05-01, LOCA, notulen | 2 hari | Peta stakeholder |
-| 3 | Menentukan format, saluran utama (surat dinas, aplikasi pelaporan resmi BMKG, jalur koordinasi sesuai LOCA, rapat dan tinjauan manajemen), saluran cadangan (website, media sosial resmi, media yang disepakati dalam LOCA), frekuensi, dan penanggung jawab tiap jenis komunikasi | | | | | | ● | ● | Peta stakeholder, KE-EDM05-02 | 2 hari | Rancangan strategi |
+| 3 | Menentukan format, saluran utama (surat dinas, aplikasi pelaporan resmi BMNas, jalur koordinasi sesuai LOCA, rapat dan tinjauan manajemen), saluran cadangan (website, media sosial resmi, media yang disepakati dalam LOCA), frekuensi, dan penanggung jawab tiap jenis komunikasi | | | | | | ● | ● | Peta stakeholder, KE-EDM05-02 | 2 hari | Rancangan strategi |
 | 4 | Menetapkan bentuk bukti penerimaan, yaitu tanda terima surat, konfirmasi aplikasi pelaporan resmi, atau konfirmasi penerima yang dicatat dalam *logbook* dinas jaga | | | | | | | ● | Rancangan strategi | 1 hari | Ketentuan bukti penerimaan |
 | 5 | Menyusun draf Matriks Komunikasi Stakeholder | | | | | | | ● | Hasil aktivitas 2–4 | 1 hari | Draf FM-EDM05-02 |
 | 6 | Membahas draf dalam rapat internal | | ● | ● | ● | ● | ● | ● | Draf FM-EDM05-02 | 1 hari | Notulen, catatan perbaikan |
@@ -213,7 +213,7 @@ Prosedur untuk memastikan laporan wajib terkait TI, seperti Laporan Teknisi bula
 |---|---|---|
 | 1 | PS-EDM05-01 | FM-EDM05-01 Daftar Kebutuhan Pelaporan (jenis, jadwal, dan kriteria laporan) |
 | 2 | PS-EDM05-02 | FM-EDM05-02 Matriks Komunikasi Stakeholder (saluran dan penerima) |
-| 3 | BMKGSoft V2 | Catatan waktu data observasi terkirim |
+| 3 | MetSoft V2 | Catatan waktu data observasi terkirim |
 | 4 | Tim Teknisi dan Observer | Log AWOS, catatan pemeliharaan peralatan, *logbook* dinas jaga, rekap FM-EDM05-04 |
 
 ### 5. Keluaran
@@ -227,7 +227,7 @@ Prosedur untuk memastikan laporan wajib terkait TI, seperti Laporan Teknisi bula
 
 | No | Aktivitas | KS | KSTU | KTO | KTUA | KTT | TEK | Kelengkapan | Waktu | Output |
 |---|---|:-:|:-:|:-:|:-:|:-:|:-:|---|---|---|
-| 1 | Mengambil data dari catatan resmi: catatan waktu data observasi terkirim di BMKGSoft V2, log AWOS, catatan pemeliharaan, *logbook* dinas jaga, dan rekap gangguan | | | | | | ● | FM-EDM05-01, catatan resmi | 1 hari | Data mentah |
+| 1 | Mengambil data dari catatan resmi: catatan waktu data observasi terkirim di MetSoft V2, log AWOS, catatan pemeliharaan, *logbook* dinas jaga, dan rekap gangguan | | | | | | ● | FM-EDM05-01, catatan resmi | 1 hari | Data mentah |
 | 2 | Menyusun draf laporan sesuai format yang ditetapkan, misalnya Laporan Teknisi bulanan yang memuat kondisi peralatan, ketersediaan alat, dan ketersediaan data | | | | | | ● | Data mentah | 2 hari | Draf laporan |
 | 3 | Memeriksa sendiri kelengkapan draf menggunakan daftar periksa FM-EDM05-03 bagian A | | | | | | ● | Draf laporan, FM-EDM05-03 | 2 jam | FM-EDM05-03 bagian A terisi |
 | 4 | Memvalidasi isi laporan dengan mencocokkan angka terhadap data sumber dan mengisi FM-EDM05-03 bagian B. Jika ada kesalahan, kembali ke aktivitas 2 | | | ● | ● | ● | | Draf laporan, data sumber | 1 hari | Draf tervalidasi |
@@ -293,8 +293,8 @@ Prosedur untuk melaporkan gangguan peralatan dan diseminasi data secara berjenja
 
 | No | Sumber | Jenis Masukan |
 |---|---|---|
-| 1 | BMKGSoft V2 | Hasil pemantauan pengiriman data (data terlambat atau gagal terkirim) |
-| 2 | AWOS, peralatan udara atas, radar cuaca, server lokal olah data, dan sistem integrasi AWOS–BMKGSoft V2 | Alarm, hasil pemantauan server, atau data tidak masuk |
+| 1 | MetSoft V2 | Hasil pemantauan pengiriman data (data terlambat atau gagal terkirim) |
+| 2 | AWOS, peralatan udara atas, radar cuaca, server lokal olah data, dan sistem integrasi AWOS–MetSoft V2 | Alarm, hasil pemantauan server, atau data tidak masuk |
 | 3 | Unit ATS, maskapai | Laporan adanya gangguan informasi |
 | 4 | Kebijakan | Tabel tingkat gangguan dan batas waktu pada KE-EDM05-01 |
 
@@ -310,17 +310,17 @@ Prosedur untuk melaporkan gangguan peralatan dan diseminasi data secara berjenja
 
 | No | Aktivitas | KS | KSTU | KTT | OBS | TEK | Kelengkapan | Waktu | Output |
 |---|---|:-:|:-:|:-:|:-:|:-:|---|---|---|
-| 1 | Mendeteksi gangguan melalui pemantauan pengiriman data di BMKGSoft V2, pemantauan server lokal olah data dan sistem integrasi AWOS–BMKGSoft V2, alarm peralatan, atau laporan Unit ATS, lalu mencatat waktu deteksi di *logbook* dinas jaga | | | | ● | | BMKGSoft V2, *logbook* dinas jaga | Segera | Catatan waktu deteksi |
+| 1 | Mendeteksi gangguan melalui pemantauan pengiriman data di MetSoft V2, pemantauan server lokal olah data dan sistem integrasi AWOS–MetSoft V2, alarm peralatan, atau laporan Unit ATS, lalu mencatat waktu deteksi di *logbook* dinas jaga | | | | ● | | MetSoft V2, *logbook* dinas jaga | Segera | Catatan waktu deteksi |
 | 2 | Menentukan tingkat gangguan (ringan, sedang, berat) sesuai tabel pada KE-EDM05-01 | | | | ● | ● | KE-EDM05-01 | ≤ 5 menit | Tingkat gangguan |
 | 3a | Ringan: melaporkan kepada Ketua Tim Teknisi dan Ketua Tim Observasi | | | | ● | | – | ≤ 1 jam | Laporan awal |
 | 3b | Sedang: melaporkan kepada Kepala Stasiun, Ketua Tim terkait, Ketua Tim Teknisi, dan Unit ATS sesuai LOCA | | | | ● | | Kontak pada FM-EDM05-02 | ≤ 15 menit | Laporan awal |
-| 3c | Berat: melaporkan kepada Kepala Stasiun, Unit ATS sesuai LOCA, dan BMKG Pusat | | | | ● | | Kontak pada FM-EDM05-02 | ≤ 5 menit | Laporan awal |
+| 3c | Berat: melaporkan kepada Kepala Stasiun, Unit ATS sesuai LOCA, dan BMNas Pusat | | | | ● | | Kontak pada FM-EDM05-02 | ≤ 5 menit | Laporan awal |
 | 4 | Untuk gangguan sedang dan berat, menjalankan diseminasi melalui jalur cadangan (website, media sosial resmi, media yang disepakati dalam LOCA) | | | | ● | | FM-EDM05-02 | ≤ 15 menit | Informasi tetap tersampaikan |
 | 5 | Menangani gangguan dan menyampaikan perkembangan setiap 30 menit untuk gangguan sedang dan berat kepada pihak yang sama | | | | | ● | – | Selama gangguan | Informasi perkembangan |
-| 6 | Memastikan peralatan pulih dan data kembali terkirim normal di BMKGSoft V2, lalu memberitahukan pemulihan kepada pihak yang sama | | | | ● | ● | BMKGSoft V2 | Saat pulih | Pemberitahuan pemulihan |
+| 6 | Memastikan peralatan pulih dan data kembali terkirim normal di MetSoft V2, lalu memberitahukan pemulihan kepada pihak yang sama | | | | ● | ● | MetSoft V2 | Saat pulih | Pemberitahuan pemulihan |
 | 7 | Mengisi FM-EDM05-04 secara lengkap: waktu deteksi, waktu lapor, jalur cadangan yang dipakai, waktu pulih, penyebab, dan tindakan | | | | | ● | *Logbook* dinas jaga, catatan aktivitas 1–6 | ≤ 1×24 jam | FM-EDM05-04 terisi |
 | 8 | Memeriksa kelengkapan dan kebenaran FM-EDM05-04. Jika belum lengkap, kembali ke aktivitas 7 | | | ● | | | FM-EDM05-04 | 1 hari | FM-EDM05-04 diperiksa |
-| 9 | Menyetujui laporan dan menetapkan tindakan korektif untuk mencegah gangguan berulang. Untuk gangguan berat, laporan resmi kepada BMKG Pusat dibuat melalui PS-EDM05-03 | ● | | | | | FM-EDM05-04 diperiksa | 1 hari | Tindakan korektif ditetapkan |
+| 9 | Menyetujui laporan dan menetapkan tindakan korektif untuk mencegah gangguan berulang. Untuk gangguan berat, laporan resmi kepada BMNas Pusat dibuat melalui PS-EDM05-03 | ● | | | | | FM-EDM05-04 diperiksa | 1 hari | Tindakan korektif ditetapkan |
 | 10 | Mengarsipkan dan merekap gangguan setiap bulan sebagai bahan Laporan Teknisi dan penilaian PS-EDM05-05 | | ● | | | | FM-EDM05-04 disetujui | Bulanan | Rekap gangguan |
 
 #### Diagram Alir
@@ -375,7 +375,7 @@ Prosedur untuk menilai setiap semester efektivitas mekanisme pelaporan wajib (ak
 
 | No | Sumber | Jenis Masukan |
 |---|---|---|
-| 1 | BMKGSoft V2 | Catatan waktu data observasi terkirim selama satu semester |
+| 1 | MetSoft V2 | Catatan waktu data observasi terkirim selama satu semester |
 | 2 | PS-EDM05-03 | Arsip FM-EDM05-03, Laporan Teknisi bulanan, dan bukti penerimaan |
 | 3 | PS-EDM05-04 | Rekap bulanan FM-EDM05-04 Formulir Laporan Eskalasi Gangguan |
 | 4 | PS-EDM05-01 / PS-EDM05-02 | FM-EDM05-01, FM-EDM05-02, dan LOCA sebagai acuan pembanding |
@@ -394,7 +394,7 @@ Prosedur untuk menilai setiap semester efektivitas mekanisme pelaporan wajib (ak
 |---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|---|---|---|
 | 1 | Menyusun program audit internal atas pelaporan dan komunikasi, serta menunjuk auditor yang tidak terlibat dalam penyusunan laporan yang diaudit | | ● | | | | | | | Program audit ISO tahunan | 2 hari | Draf program dan rencana audit |
 | 2 | Menyetujui program audit dan menerbitkan surat tugas | ● | | | | | | | | Draf program audit | 1 hari | Surat tugas |
-| 3 | Menyiapkan data audit: catatan waktu terkirim di BMKGSoft V2, arsip FM-EDM05-03, Laporan Teknisi, dan rekap FM-EDM05-04 | | | | | | | | ● | Surat tugas | 2 hari | Paket data audit |
+| 3 | Menyiapkan data audit: catatan waktu terkirim di MetSoft V2, arsip FM-EDM05-03, Laporan Teknisi, dan rekap FM-EDM05-04 | | | | | | | | ● | Surat tugas | 2 hari | Paket data audit |
 | 4 | Menilai pelaporan: persentase data pengamatan terkirim tepat waktu, persentase laporan wajib tepat waktu, persentase laporan berisi kesalahan, jumlah teguran, dan kesesuaian dengan FM-EDM05-01; hasil dicatat pada FM-EDM05-05 bagian A | | | ● | | | | | | Paket data, FM-EDM05-01 | 2 hari | FM-EDM05-05 bagian A |
 | 5 | Menilai komunikasi: kesesuaian saluran dengan FM-EDM05-02 dan LOCA, kelengkapan bukti penerimaan, ketepatan waktu eskalasi, dan penggunaan jalur cadangan; hasil dicatat pada FM-EDM05-05 bagian B | | | ● | | | | | | Paket data, FM-EDM05-02, LOCA | 2 hari | FM-EDM05-05 bagian B |
 | 6 | Membandingkan hasil dengan indikator kinerja serta menetapkan temuan dan ketidaksesuaian | | | ● | | | | | | FM-EDM05-05 bagian A dan B | 1 hari | Daftar temuan |
@@ -440,7 +440,7 @@ Prosedur untuk menilai setiap semester efektivitas mekanisme pelaporan wajib (ak
 
 ### 1. Deskripsi
 
-Prosedur untuk mengetahui apakah kebutuhan Unit ATS, pengelola bandara, maskapai, BMKG Pusat, dan stakeholder lain terhadap pelaporan, diseminasi data, dan komunikasi gangguan telah terpenuhi, melalui survei kepuasan tahunan.
+Prosedur untuk mengetahui apakah kebutuhan Unit ATS, pengelola bandara, maskapai, BMNas Pusat, dan stakeholder lain terhadap pelaporan, diseminasi data, dan komunikasi gangguan telah terpenuhi, melalui survei kepuasan tahunan.
 
 ### 2. Standar Acuan
 
