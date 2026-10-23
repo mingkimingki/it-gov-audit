@@ -81,7 +81,7 @@ APO01.05
 ### Tujuh komponen sistem tata kelola
 
 Menurut COBIT, tata kelola TI yang baik dibangun dari 7 jenis "bahan"
-([I&M] hlm. 21; tiap objektif di [GMO] dibahas per komponen ini):
+([I&M] hlm. 21–22; tiap objektif di [GMO] dibahas per komponen ini):
 
 1. **Proses** – urutan kegiatan (praktik & aktivitas)
 2. **Struktur organisasi** – unit, komite, jabatan
@@ -112,7 +112,7 @@ yang jelas dan tertulis untuk mengelola TI?"**
 |---|---|---|---|
 | APO01.01 | Design the management system for enterprise I&T | Merancang "kerangka" pengelolaan TI yang cocok dengan visi & strategi perusahaan | Dokumen kerangka/model tata kelola TI yang disahkan |
 | APO01.02 | Communicate management objectives, direction and decisions made | Menyampaikan tujuan, arah, dan keputusan TI ke seluruh pihak terkait | Notulen, surat edaran, sosialisasi |
-| APO01.03 | Implement management processes | Menjalankan proses-proses manajemen TI secara nyata | Prosedur yang dipakai, catatan pelaksanaan |
+| APO01.03 | Implement management processes (to support the achievement of governance and management objectives) | Menjalankan proses-proses manajemen TI secara nyata | Prosedur yang dipakai, catatan pelaksanaan |
 | APO01.04 | Define and implement the organizational structures | Menentukan struktur: unit TI, komite pengarah TI, siapa memutuskan apa | Bagan organisasi, SK pembentukan komite |
 | APO01.05 | Establish roles and responsibilities | Menjelaskan tugas dan wewenang tiap peran | Uraian jabatan (job description), matriks RACI |
 | APO01.06 | Optimize the placement of the IT function | Menempatkan fungsi TI di posisi organisasi yang tepat (mis. langsung di bawah direksi) | Analisis posisi divisi TI |
@@ -139,7 +139,7 @@ inspirasi saat menyusun **target terukur**.
 | **Prosedur** | Langkah-langkah rinci untuk menjalankan kebijakan ("bagaimana caranya"). |
 | **Tata kelola informal** | Keputusan diambil tanpa mekanisme resmi: tanpa komite, tanpa dokumen, tanpa kriteria jelas. |
 | **RACI** | Matriks peran: **R**esponsible (yang mengerjakan), **A**ccountable (penanggung jawab akhir, hanya satu orang), **C**onsulted (dimintai pendapat), **I**nformed (diberi tahu). [GMO] mencantumkan RACI untuk tiap praktik. |
-| **Capability level (0–5)** | Tingkat kemampuan suatu **proses** ([I&M] hlm. 38–39): **0** tidak ada/tidak lengkap; **1** dikerjakan seadanya, intuitif; **2** dikerjakan dengan aktivitas dasar yang lengkap; **3** terdefinisi & terorganisasi (standar tertulis); **4** diukur secara kuantitatif; **5** terus diperbaiki (continuous improvement). |
+| **Capability level (0–5)** | Tingkat kemampuan suatu **proses** ([I&M] hlm. 38–39): **0** tidak ada/tidak lengkap; **1** dikerjakan seadanya, intuitif; **2** dikerjakan dengan aktivitas dasar yang lengkap; **3** terdefinisi & lebih terorganisasi, memakai aset organisasi (mis. standar dan prosedur baku); **4** diukur secara kuantitatif; **5** terus diperbaiki (continuous improvement). |
 | **Rating capability** | Seberapa jauh suatu level tercapai: **Fully** (>85%), **Largely** (50–85%), **Partially** (15–50%), **Not** (<15%) ([I&M] hlm. 39). |
 | **Maturity level** | Mirip capability level, tetapi untuk **kumpulan** objektif (focus area), bukan satu proses ([I&M] hlm. 39–40). |
 | **Gap analysis** | Membandingkan level **saat ini** (as-is) dengan level **target** (to-be). Selisihnya = *gap* yang harus ditutup. |
@@ -261,12 +261,12 @@ berkala**: frekuensi tinjauan (mis. ditinjau tiap tahun), frekuensi laporan
 | Prinsip sistem tata kelola | [I&M] | 17 |
 | Model inti COBIT: 5 domain, 40 objektif | [I&M] | 20–22 |
 | Goals cascade (EG, AG) | [I&M] | 28–32 |
-| Capability level, rating, maturity level | [I&M] | 37–41 |
+| Capability level, rating, maturity level | [I&M] | 38–40 |
 | **APO01: deskripsi, tujuan, EG/AG, metrik** | [GMO] | **55** |
-| **APO01: praktik & aktivitas (komponen proses)** | [GMO] | **56–59** |
-| APO01: struktur organisasi (RACI) | [GMO] | 59–60 |
-| APO01: arus informasi | [GMO] | 60–62 |
-| APO01: keterampilan, kebijakan, budaya, layanan | [GMO] | 62–63 |
+| **APO01: praktik & aktivitas (komponen proses)** | [GMO] | **56–60** |
+| APO01: struktur organisasi (RACI) | [GMO] | 60–61 |
+| APO01: arus informasi | [GMO] | 61–63 |
+| APO01: keterampilan, kebijakan, budaya, layanan | [GMO] | 63 |
 
 Tips membaca [GMO]: semua objektif memakai format yang sama (deskripsi →
 tujuan → EG/AG → praktik + metrik + aktivitas → komponen lain). Setelah paham
