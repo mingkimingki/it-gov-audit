@@ -153,13 +153,13 @@ Tim auditor menetapkan aturan berikut. Suatu tingkat kapabilitas dinyatakan terc
 
 | No. | Nama | NIM | Peran Dalam Tim | Jabatan |
 |---|---|---|---|---|
-| 1. | …………………… | ……… | Penanggung Jawab | Mahasiswa S2 PJJ Informatika |
-| 2. | …………………… | ……… | Pengawas | Mahasiswa S2 PJJ Informatika |
-| 3. | …………………… | ……… | Ketua Tim | Mahasiswa S2 PJJ Informatika |
-| 4. | …………………… | ……… | Reviewer | Mahasiswa S2 PJJ Informatika |
-| 5. | …………………… | ……… | Auditor 1 | Mahasiswa S2 PJJ Informatika |
-| 6. | …………………… | ……… | Auditor 2 | Mahasiswa S2 PJJ Informatika |
-| 7. | …………………… | ……… | Auditor 3 | Mahasiswa S2 PJJ Informatika |
+| 1. | EKA PUTRA KURNIA | 25.55.2927 | Penanggung Jawab | Mahasiswa S2 PJJ Informatika |
+| 2. | YOHANNES | 25.55.2910 | Pengawas | Mahasiswa S2 PJJ Informatika |
+| 3. | EKA PUTRA KURNIA | 25.55.2927 | Ketua Tim | Mahasiswa S2 PJJ Informatika |
+| 4. | YOHANNES | 25.55.2910 | Reviewer | Mahasiswa S2 PJJ Informatika |
+| 5. | ERLISNAWATI | 25.55.2882 | Auditor 1 | Mahasiswa S2 PJJ Informatika |
+| 6. | SRI REJEKI | 25.55.2906 | Auditor 2 | Mahasiswa S2 PJJ Informatika |
+| 7. | EKA PUTRA KURNIA | 25.55.2927 | Auditor 3 | Mahasiswa S2 PJJ Informatika |
 
 ## Jadwal Pelaksanaan
 
@@ -202,5 +202,5 @@ Seluruh dokumen dan keterangan yang diperoleh selama audit dijaga kerahasiaannya
 |---|---|
 | Tempat dan tanggal | Yogyakarta, 4 Desember 2026 |
 | Jabatan | Penanggung Jawab Tim Audit |
-| Nama | …………………… |
-| NIK/NIM | …………… |
+| Nama | EKA PUTRA KURNIA |
+| NIK/NIM | 25.55.2927 |

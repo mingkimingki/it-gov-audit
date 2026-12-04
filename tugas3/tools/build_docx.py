@@ -11,11 +11,12 @@ import re
 from pathlib import Path
 
 from docx import Document
+from docx.enum.section import WD_ORIENT
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from docx.shared import Cm, Pt
+from docx.shared import Cm, Pt, RGBColor
 from markdown_it import MarkdownIt
 from PIL import Image
 
@@ -29,9 +30,14 @@ LOGO = ROOT.parent / "tugas2" / "draf" / "gambar" / "logo-bmnas.png"
 
 PROGRAM_STUDI = "PROGRAM STUDI S2 PJJ INFORMATIKA"
 WARNA_JUDUL_TABEL = "D9E2F3"
+WARNA_JUDUL_CHECKLIST = "9CC2E5"  # sama dengan kepala tabel langkah pengujian di templat
 INDENT_ISI = Cm(0.635)  # sejajar dengan teks judul bernomor di templat
-# Lebar kolom tabel langkah pengujian (No, Komponen, Risiko, Langkah, Score, Pelaksana); total = lebar teks templat
-LEBAR_LANGKAH = [Cm(1.2), Cm(5.4), Cm(1.6), Cm(9.6), Cm(2.6), Cm(2.46)]
+A4_PENDEK, A4_PANJANG = Cm(21.0), Cm(29.7)
+# Perbandingan lebar kolom tabel langkah pengujian (No, Komponen, Risiko, Langkah, Score, Pelaksana);
+# diskalakan ke lebar teks halaman
+LEBAR_LANGKAH = [Cm(1.2), Cm(5.4), Cm(1.6), Cm(9.0), Cm(2.6), Cm(3.06)]
+# Lebar kolom tabel tim auditor (No, Nama, NIM, Peran, Jabatan); total = lebar teks A4 tegak
+LEBAR_TIM = [Cm(1.0), Cm(4.4), Cm(2.4), Cm(3.0), Cm(5.12)]
 
 MD = MarkdownIt("commonmark").enable("table")
 KODE_DI_TEKS = re.compile(r"((?:PE|PA|KE|PS|FM)-EDM05(?:-\d+)?)")
@@ -158,15 +164,27 @@ def salin_setelah(src_el, after_el):
 
 def set_cell_shading(cell, hex_color):
     tc_pr = cell._tc.get_or_add_tcPr()
+    for lama in tc_pr.findall(qn("w:shd")):
+        tc_pr.remove(lama)
     shd = OxmlElement("w:shd")
     shd.set(qn("w:val"), "clear")
     shd.set(qn("w:color"), "auto")
     shd.set(qn("w:fill"), hex_color)
-    tc_pr.append(shd)
+    # Urutan anak w:tcPr menurut skema: w:shd berada sebelum elemen-elemen berikut
+    sesudah = [tc_pr.find(qn(t)) for t in ("w:noWrap", "w:tcMar", "w:textDirection",
+                                            "w:tcFitText", "w:vAlign", "w:hideMark")]
+    sesudah = [el for el in sesudah if el is not None]
+    if sesudah:
+        sesudah[0].addprevious(shd)
+    else:
+        tc_pr.append(shd)
 
 
 def set_repeat_header(row):
+    """Baris diulang sebagai kepala tabel bila tabel berlanjut ke halaman berikutnya."""
     tr_pr = row._tr.get_or_add_trPr()
+    if tr_pr.find(qn("w:tblHeader")) is not None:
+        return
     el = OxmlElement("w:tblHeader")
     el.set(qn("w:val"), "true")
     tr_pr.append(el)
@@ -184,6 +202,35 @@ def set_widths(table, widths):
     for row in table.rows:
         for cell, w in zip(row.cells, widths):
             cell.width = w
+
+
+def kertas_a4(doc):
+    """Ubah ukuran kertas templat (Letter) menjadi A4, orientasi dan margin tetap."""
+    for section in doc.sections:
+        if section.orientation == WD_ORIENT.LANDSCAPE:
+            section.page_width, section.page_height = A4_PANJANG, A4_PENDEK
+        else:
+            section.page_width, section.page_height = A4_PENDEK, A4_PANJANG
+
+
+def lebar_teks(doc):
+    section = doc.sections[0]
+    return section.page_width - section.left_margin - section.right_margin
+
+
+def skala_tabel(table, lebar):
+    """Skalakan seluruh lebar kolom dan sel (termasuk sel gabungan) agar total = `lebar`."""
+    grid = table._tbl.tblGrid.findall(qn("w:gridCol"))
+    total = sum(int(g.get(qn("w:w"))) for g in grid)
+    faktor = (lebar / 635) / total  # 1 twip = 635 EMU
+    for g in grid:
+        g.set(qn("w:w"), str(round(int(g.get(qn("w:w"))) * faktor)))
+    for tc_w in table._tbl.iter(qn("w:tcW")):
+        if tc_w.get(qn("w:type")) in (None, "dxa"):
+            tc_w.set(qn("w:w"), str(round(int(tc_w.get(qn("w:w"))) * faktor)))
+    tbl_w = table._tbl.tblPr.find(qn("w:tblW"))
+    if tbl_w is not None and tbl_w.get(qn("w:type")) == "dxa":
+        tbl_w.set(qn("w:w"), str(round(lebar / 635)))
 
 
 def compact(paragraph):
@@ -478,6 +525,7 @@ def judul_bernomor(contoh_p, setelah_el, judul):
 
 def build_rencana():
     doc = Document(TPL_RENCANA)
+    kertas_a4(doc)
     P = list(doc.paragraphs)
     T = list(doc.tables)
     rencana = bagian(DRAF / "01-rencana-audit.md")
@@ -531,12 +579,17 @@ def build_rencana():
         akhir = kaya.sisipkan(rencana[judul], h._p)
 
     # 7. Susunan Tim Auditor
+    for tabel in T:
+        skala_tabel(tabel, lebar_teks(doc))
+        set_repeat_header(tabel.rows[0])
     tim = baris_tabel(rencana["Susunan Anggota Tim Auditor"])
     ganti_teks(T[0].rows[0].cells[2].paragraphs[0], teks(tim[0][2]))
+    set_widths(T[0], LEBAR_TIM)
     for row, data in zip(T[0].rows[1:], tim[1:]):
         for ci in (1, 2, 4):
             p = row.cells[ci].paragraphs[0]
             p.add_run(teks(data[ci]))
+            p.alignment = WD_ALIGN_PARAGRAPH.LEFT
 
     # 8. Jadwal
     jadwal = baris_tabel(rencana["Jadwal Pelaksanaan"])
@@ -557,16 +610,50 @@ def build_rencana():
         ganti_inline(sebelumnya, inline.children)
 
     isi_pengesahan(rencana["Pengesahan"], P[50], P[51], P[55], P[56])
+    satukan_halaman(P[50:57])
     doc.save(OUT_RENCANA)
     print(f"Tersimpan: {OUT_RENCANA}")
 
 
+def satukan_halaman(paragraf_list):
+    """Jaga beberapa paragraf (mis. blok tanda tangan) tetap di satu halaman."""
+    for p in paragraf_list[:-1]:
+        p.paragraph_format.keep_with_next = True
+
+
 # ---------------------------------------------------------------- checklist audit
+
+def baris_judul_info(tabel):
+    """Tambahkan baris judul "Aspek | Uraian" pada tabel informasi pengujian (templat tidak punya),
+    agar kepala tabel ikut diulang bila tabel bersambung ke halaman berikutnya."""
+    contoh = tabel.rows[3]  # baris "Periode Pengujian": label 2 kolom gabungan + isi
+    tr = bersihkan_id(copy.deepcopy(contoh._tr))
+    tabel.rows[0]._tr.addprevious(tr)
+    row = tabel.rows[0]
+    for cell, text in ((row.cells[0], "Aspek"), (row.cells[-1], "Uraian")):
+        for extra in cell.paragraphs[1:]:
+            hapus(extra._p)
+        p = cell.paragraphs[0]
+        ganti_teks(p, text, bold=True)
+        for run in p.runs:
+            run.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        set_cell_shading(cell, WARNA_JUDUL_CHECKLIST)
+    tinggi = row._tr.trPr.find(qn("w:trHeight"))
+    if tinggi is not None:
+        row._tr.trPr.remove(tinggi)
+    set_repeat_header(row)
+
 
 def build_checklist():
     doc = Document(TPL_CHECKLIST)
+    kertas_a4(doc)
     P = list(doc.paragraphs)
     T = list(doc.tables)
+    skala_tabel(T[0], lebar_teks(doc))  # tabel informasi pengujian: tanpa baris judul
+    set_repeat_header(T[1].rows[0])
+    for row in T[2].rows[:2]:  # "CHECK LIST AUDIT SISTEM INFORMASI" dan "NO | ITEM | Y | T | Keterangan"
+        set_repeat_header(row)
     ck = bagian(DRAF / "02-checklist-audit.md")
 
     ganti_teks(P[0], teks(paragraf(ck["Judul"])[0]))
@@ -578,6 +665,8 @@ def build_checklist():
     for judul, tokens in sub_bagian(ck["Informasi Pengujian"]).items():
         cell = T[0].rows[baris[judul]].cells[2]
         isi_daftar(doc, list(cell.paragraphs), butir_daftar(tokens))
+
+    baris_judul_info(T[0])
 
     # Petunjuk pengisian di antara kedua tabel
     ganti_inline(P[2], paragraf(ck["Petunjuk Pengisian"])[0].children, italic=True, size=Pt(9))
@@ -591,6 +680,7 @@ def build_checklist():
     while len(tabel.rows) - 1 < len(data):
         salin_setelah(contoh_tr, tabel.rows[-1]._tr)
     set_widths(tabel, LEBAR_LANGKAH)
+    skala_tabel(tabel, lebar_teks(doc))
     for row, d in zip(tabel.rows[1:], data):
         c = row.cells
         ganti_teks(c[0].paragraphs[0], teks(d[0]))
@@ -627,9 +717,11 @@ def build_checklist():
                 par.alignment = WD_ALIGN_PARAGRAPH.LEFT
 
     isi_pengesahan(ck["Pengesahan"], P[4], P[5], P[8], P[9])
+    satukan_halaman(P[4:10])
 
     # Check list audit sistem informasi (Ya/Tidak)
     tabel = T[2]
+    skala_tabel(tabel, lebar_teks(doc))
     data = baris_tabel(ck["Check List Audit Sistem Informasi"])[1:]
     contoh_tr = copy.deepcopy(tabel.rows[-1]._tr)
     while len(tabel.rows) - 2 < len(data):
