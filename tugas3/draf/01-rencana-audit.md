@@ -6,6 +6,16 @@
 
 Audit Tata Kelola TI Proses EDM05 *Ensured Stakeholder Engagement* (COBIT 2019) pada Stasiun Meteorologi Kelas II Bandara Nusantara Jaya
 
+## Sampul
+
+Daftar anggota kelompok yang ditulis di sampul, menggantikan baris "KELOMPOK …." pada templat.
+
+- DAFTAR ANGGOTA KELOMPOK
+- YOHANNES (25.55.2910)
+- EKA PUTRA KURNIA (25.55.2927)
+- ERLISNAWATI (25.55.2882)
+- SRI REJEKI (25.55.2906)
+
 ## Identitas Perusahaan
 
 Organisasi yang diaudit **fiktif** dan sama dengan studi kasus Tugas 2. Hal-hal yang ditandai "asumsi" tidak menggambarkan kondisi stasiun tertentu.

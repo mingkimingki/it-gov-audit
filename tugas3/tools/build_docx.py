@@ -538,6 +538,19 @@ def build_rencana():
     kosongkan(P[6])
     P[6].add_run().add_picture(str(LOGO), height=Cm(4))
     ganti_teks(P[11], PROGRAM_STUDI)
+    # Baris "KELOMPOK …." diganti daftar anggota kelompok (format baris disalin dari templat)
+    sebelumnya = P[10]
+    for k, inline in enumerate(butir_daftar(rencana["Sampul"])):
+        if k == 0:
+            p = P[10]
+        else:
+            el = salin_setelah(P[10]._p, sebelumnya._p)
+            p = type(P[10])(el, P[10]._parent)
+        ganti_teks(p, teks(inline))
+        p.paragraph_format.space_before = Pt(0)
+        sebelumnya = p
+    el = salin_setelah(P[10]._p, sebelumnya._p)  # baris kosong sebelum nama program studi
+    kosongkan(type(P[10])(el, P[10]._parent))
 
     # Judul bagian tidak boleh tertinggal sendirian di bawah halaman
     for k in (16, 19, 22, 26, 30, 39, 44, 45, 46):
