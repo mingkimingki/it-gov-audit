@@ -233,6 +233,46 @@ def skala_tabel(table, lebar):
         tbl_w.set(qn("w:w"), str(round(lebar / 635)))
 
 
+def nomor_halaman(doc, tanpa_sampul=False):
+    """Footer berisi nomor halaman otomatis (field PAGE), rata tengah.
+
+    tanpa_sampul=True: halaman pertama (sampul) tanpa nomor dan penomoran dimulai dari 0,
+    sehingga halaman setelah sampul bernomor 1.
+    """
+    section = doc.sections[0]
+    p = section.footer.paragraphs[0]
+    compact(p)
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    for jenis, isi in (("begin", None), (None, "PAGE"), ("separate", None), (None, "1"), ("end", None)):
+        run = p.add_run()
+        run.font.size = Pt(10)
+        if jenis:
+            el = OxmlElement("w:fldChar")
+            el.set(qn("w:fldCharType"), jenis)
+            run._r.append(el)
+        elif isi == "PAGE":
+            el = OxmlElement("w:instrText")
+            el.set(qn("xml:space"), "preserve")
+            el.text = " PAGE "
+            run._r.append(el)
+        else:
+            run.text = isi
+    if not tanpa_sampul:
+        return
+    section.different_first_page_header_footer = True
+    sect_pr = section._sectPr
+    pg_num = OxmlElement("w:pgNumType")
+    pg_num.set(qn("w:start"), "0")
+    # Urutan anak w:sectPr menurut skema: w:pgNumType berada sebelum elemen-elemen berikut
+    sesudah = [sect_pr.find(qn(t)) for t in ("w:cols", "w:formProt", "w:vAlign", "w:noEndnote", "w:titlePg",
+                                             "w:textDirection", "w:bidi", "w:rtlGutter", "w:docGrid")]
+    sesudah = [el for el in sesudah if el is not None]
+    if sesudah:
+        sesudah[0].addprevious(pg_num)
+    else:
+        sect_pr.append(pg_num)
+
+
 def compact(paragraph):
     """Paragraf rapat tanpa indentasi (gaya Normal templat punya indentasi gantung)."""
     fmt = paragraph.paragraph_format
@@ -526,6 +566,7 @@ def judul_bernomor(contoh_p, setelah_el, judul):
 def build_rencana():
     doc = Document(TPL_RENCANA)
     kertas_a4(doc)
+    nomor_halaman(doc, tanpa_sampul=True)
     P = list(doc.paragraphs)
     T = list(doc.tables)
     rencana = bagian(DRAF / "01-rencana-audit.md")
@@ -661,6 +702,7 @@ def baris_judul_info(tabel):
 def build_checklist():
     doc = Document(TPL_CHECKLIST)
     kertas_a4(doc)
+    nomor_halaman(doc)
     P = list(doc.paragraphs)
     T = list(doc.tables)
     skala_tabel(T[0], lebar_teks(doc))  # tabel informasi pengujian: tanpa baris judul
